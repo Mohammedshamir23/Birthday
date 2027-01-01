@@ -1,0 +1,9 @@
+# Keep local OS / temp files out of git
+.DS_Store
+Thumbs.db
+*.tmp
+node_modules/
+
+# Exceeds GitHub's 100 MB file limit (544 MB); site plays videos-web/Shamir.mp4 instead
+# Original file remains untouched on disk in /videos
+videos/Shamir.MP4

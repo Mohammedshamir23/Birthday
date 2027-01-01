@@ -1,0 +1,15 @@
+{
+  "name": "birthday-wishes-movie",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A warm, single-player sequential birthday wishes movie website.",
+  "scripts": {
+    "refresh": "node refresh-manifest.mjs",
+    "build": "node refresh-manifest.mjs",
+    "prestart": "node refresh-manifest.mjs",
+    "start": "node serve.mjs",
+    "serve": "node serve.mjs",
+    "test": "node tests/verify.mjs"
+  }
+}

@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Happy Birthday Kanimozhi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Ambient warm bokeh canvas shared by intro & finale -->
+    <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+    <!-- Soft background glow layers -->
+    <div class="ambient-glow ambient-glow-top" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-glow-bottom" aria-hidden="true"></div>
+
+    <!-- SCREEN 0: PERSONALIZED BIRTHDAY HOME PAGE -->
+    <section id="screen-home" class="screen screen-home is-active" aria-label="Happy Birthday Kanimozhi home page">
+      <div class="home-content">
+        <div class="photo-frame-wrap">
+          <div class="photo-halo" aria-hidden="true"></div>
+          <figure class="photo-frame">
+            <img
+              id="home-photo"
+              class="home-photo"
+              src="assets/kanimozhi.jpg"
+              alt="Portrait of Kanimozhi smiling"
+            />
+          </figure>
+        </div>
+
+        <p class="eyebrow">A Celebration Made Just For You</p>
+        <h1 id="home-title" class="display-title home-title">Happy Birthday Kanimozhi</h1>
+        <p id="home-message" class="home-message">
+          Today is all about celebrating your smile, your warmth, and every little moment you make brighter. Before your friends' wishes begin, we made three tiny surprises just for you.
+        </p>
+
+        <div class="home-actions">
+          <button id="btn-begin-tasks" class="btn-primary btn-begin-tasks" type="button">
+            <span>Open Your Surprises</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <button id="btn-home-skip" class="btn-ghost-link" type="button">
+            Skip to my wishes
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 0.5: THREE INTERACTIVE BIRTHDAY TASKS (ONE AT A TIME) -->
+    <section id="screen-tasks" class="screen screen-tasks" aria-label="Birthday mini tasks" hidden>
+      <header class="tasks-header">
+        <div class="tasks-header-top">
+          <div id="task-counter" class="counter-pill" aria-live="polite">Task 1 of 3</div>
+          <button id="btn-skip-tasks" class="btn-skip-pill" type="button">
+            Skip to my wishes
+          </button>
+        </div>
+        <div
+          id="task-progress-track"
+          class="task-progress-track"
+          role="progressbar"
+          aria-label="Birthday tasks progress"
+          aria-valuemin="1"
+          aria-valuemax="3"
+          aria-valuenow="1"
+        >
+          <div id="task-progress-fill" class="task-progress-fill"></div>
+        </div>
+      </header>
+
+      <div class="tasks-stage">
+        <!-- TASK 1: BLOW OUT CANDLES -->
+        <div id="task-candles" class="task-panel is-current" aria-labelledby="task-candles-title">
+          <p class="eyebrow task-eyebrow">First Wish</p>
+          <h2 id="task-candles-title" class="task-title">Blow Out the Candles</h2>
+          <p class="task-subtitle">Tap each flickering flame to blow it out and make a secret wish.</p>
+
+          <div class="cake-scene">
+            <div class="candles-row" role="group" aria-label="Birthday candles">
+              <button type="button" class="candle-btn" data-candle="0" aria-label="Blow out candle 1" aria-pressed="false">
+                <span class="candle-smoke" aria-hidden="true"></span>
+                <span class="candle-flame" aria-hidden="true"></span>
+                <span class="candle-wick" aria-hidden="true"></span>
+                <span class="candle-stick" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="candle-btn" data-candle="1" aria-label="Blow out candle 2" aria-pressed="false">
+                <span class="candle-smoke" aria-hidden="true"></span>
+                <span class="candle-flame" aria-hidden="true"></span>
+                <span class="candle-wick" aria-hidden="true"></span>
+                <span class="candle-stick candle-stick-tall" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="candle-btn" data-candle="2" aria-label="Blow out candle 3" aria-pressed="false">
+                <span class="candle-smoke" aria-hidden="true"></span>
+                <span class="candle-flame" aria-hidden="true"></span>
+                <span class="candle-wick" aria-hidden="true"></span>
+                <span class="candle-stick candle-stick-center" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="candle-btn" data-candle="3" aria-label="Blow out candle 4" aria-pressed="false">
+                <span class="candle-smoke" aria-hidden="true"></span>
+                <span class="candle-flame" aria-hidden="true"></span>
+                <span class="candle-wick" aria-hidden="true"></span>
+                <span class="candle-stick candle-stick-tall" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="candle-btn" data-candle="4" aria-label="Blow out candle 5" aria-pressed="false">
+                <span class="candle-smoke" aria-hidden="true"></span>
+                <span class="candle-flame" aria-hidden="true"></span>
+                <span class="candle-wick" aria-hidden="true"></span>
+                <span class="candle-stick" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="cake-body" aria-hidden="true">
+              <div class="cake-icing-top"></div>
+              <div class="cake-drips">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="cake-tier-upper"></div>
+              <div class="cake-tier-lower">
+                <div class="cake-ribbon"></div>
+              </div>
+              <div class="cake-plate"></div>
+            </div>
+          </div>
+
+          <p id="candles-status" class="task-status" aria-live="polite">0 of 5 candles blown out</p>
+
+          <div class="task-actions">
+            <button id="btn-next-from-candles" class="btn-primary" type="button" hidden>
+              <span>Next Task</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TASK 2: POP BALLOONS FOR COMPLIMENTS -->
+        <div id="task-balloons" class="task-panel" aria-labelledby="task-balloons-title" hidden>
+          <p class="eyebrow task-eyebrow">Little Truths</p>
+          <h2 id="task-balloons-title" class="task-title">Pop the Balloons</h2>
+          <p class="task-subtitle">Each balloon holds a little reminder of how wonderful you are.</p>
+
+          <div id="balloons-field" class="balloons-field" role="group" aria-label="Compliment balloons"></div>
+
+          <div id="compliment-spotlight" class="compliment-spotlight" aria-live="polite">
+            <span class="compliment-label">Latest Compliment</span>
+            <p id="compliment-text" class="compliment-text">Tap a balloon to reveal what’s inside ✨</p>
+          </div>
+
+          <ul id="compliments-list" class="compliments-list" aria-label="Revealed compliments"></ul>
+
+          <p id="balloons-status" class="task-status" aria-live="polite">0 of 5 balloons popped</p>
+
+          <div class="task-actions">
+            <button id="btn-next-from-balloons" class="btn-primary" type="button" hidden>
+              <span>Next Task</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TASK 3: OPEN THE GIFT BOX -->
+        <div id="task-gift" class="task-panel" aria-labelledby="task-gift-title" hidden>
+          <p class="eyebrow task-eyebrow">Final Surprise</p>
+          <h2 id="task-gift-title" class="task-title">Open Your Gift</h2>
+          <p id="gift-subtitle" class="task-subtitle">Tap the gift box to lift the lid and unwrap what’s waiting for you.</p>
+
+          <div class="gift-scene">
+            <button id="btn-gift-box" class="gift-box" type="button" aria-label="Open birthday gift box" aria-expanded="false">
+              <span class="gift-glow" aria-hidden="true"></span>
+              <span class="gift-rays" aria-hidden="true"></span>
+              <span class="gift-lid" aria-hidden="true">
+                <span class="gift-bow">
+                  <span class="bow-loop bow-loop-left"></span>
+                  <span class="bow-loop bow-loop-right"></span>
+                  <span class="bow-knot"></span>
+                </span>
+                <span class="gift-lid-ribbon"></span>
+              </span>
+              <span class="gift-base" aria-hidden="true">
+                <span class="gift-base-ribbon-v"></span>
+                <span class="gift-base-ribbon-h"></span>
+              </span>
+            </button>
+
+            <div id="gift-reveal-card" class="gift-reveal-card" hidden>
+              <p class="gift-reveal-eyebrow">For You, Kanimozhi</p>
+              <p class="gift-reveal-text">
+                Your real gift is waiting right behind this screen — heartfelt wishes gathered from everyone who loves you.
+              </p>
+            </div>
+          </div>
+
+          <p id="gift-status" class="task-status" aria-live="polite">Tap the box to open it</p>
+
+          <div class="task-actions">
+            <button id="btn-finish-tasks" class="btn-primary" type="button" hidden>
+              <span>Something Special Awaits</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 1: WELCOME / START SCREEN (UNCHANGED FLOW, RENAMED BUTTON) -->
+    <section id="screen-intro" class="screen screen-intro" aria-label="Birthday wishes start screen" hidden>
+      <div class="intro-content">
+        <div class="emblem" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="52" height="52" fill="none">
+            <circle cx="32" cy="32" r="28" stroke="url(#goldRing)" stroke-width="1" stroke-dasharray="2 4" opacity="0.7" />
+            <path
+              d="M32 10C33.8 21.8 42.2 30.2 54 32C42.2 33.8 33.8 42.2 32 54C30.2 42.2 21.8 33.8 10 32C21.8 30.2 30.2 21.8 32 10Z"
+              fill="url(#goldFill)"
+            />
+            <defs>
+              <linearGradient id="goldRing" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f6e0ae" />
+                <stop offset="1" stop-color="#c98f6d" />
+              </linearGradient>
+              <linearGradient id="goldFill" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fff3d1" />
+                <stop offset="0.55" stop-color="#e9c47f" />
+                <stop offset="1" stop-color="#d68b7c" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <p class="eyebrow">A Birthday Film For</p>
+        <h1 id="intro-name" class="display-title">Loading…</h1>
+        <p id="intro-subtitle" class="intro-subtitle">
+          A birthday film made with love for you.
+        </p>
+
+        <div id="intro-meta" class="intro-meta" hidden></div>
+
+        <button id="btn-start" class="btn-primary btn-start" type="button" disabled>
+          <span class="btn-start-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+              <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" />
+            </svg>
+          </span>
+          <span>Unwrap Your Wishes</span>
+        </button>
+
+        <p id="intro-note" class="intro-note" role="status" aria-live="polite" hidden></p>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: SINGLE REUSABLE VIDEO PLAYER -->
+    <section id="screen-player" class="screen screen-player" aria-label="Birthday wishes player" hidden>
+      <!-- Top header bar -->
+      <header class="player-header">
+        <div class="header-left">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span id="header-title" class="header-title">Birthday Film</span>
+        </div>
+
+        <div class="counter-pill" id="video-counter" aria-live="polite">
+          Video 0 of 0
+        </div>
+
+        <div class="header-actions">
+          <button
+            id="btn-mute"
+            class="icon-btn"
+            type="button"
+            aria-label="Mute audio"
+            aria-pressed="false"
+            title="Mute / Unmute"
+          >
+            <svg id="icon-volume-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5L6 9H2v6h4l5 4V5z" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg id="icon-volume-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <path d="M11 5L6 9H2v6h4l5 4V5z" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+          </button>
+
+          <button
+            id="btn-fullscreen"
+            class="icon-btn"
+            type="button"
+            aria-label="Enter fullscreen"
+            title="Fullscreen"
+          >
+            <svg id="icon-fs-enter" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+              <path d="M21 8V5a2 2 0 0 0-2-2h-3" />
+              <path d="M3 16v3a2 2 0 0 0 2 2h3" />
+              <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+            </svg>
+            <svg id="icon-fs-exit" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <path d="M8 3v3a2 2 0 0 1-2 2H3" />
+              <path d="M21 8h-3a2 2 0 0 1-2-2V3" />
+              <path d="M3 16h3a2 2 0 0 1 2 2v3" />
+              <path d="M16 21v-3a2 2 0 0 1 2-2h3" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main cinema stage with ONE reusable HTML5 video element -->
+      <main class="stage-wrapper">
+        <div id="stage-frame" class="stage-frame">
+          <video
+            id="wish-player"
+            class="wish-video"
+            playsinline
+            preload="auto"
+          ></video>
+          <audio id="bg-music" loop preload="auto"></audio>
+
+          <!-- Subtle buffering indicator (shown only if waiting briefly) -->
+          <div id="buffering-indicator" class="buffering-indicator" role="status" aria-live="polite" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Loading wish…</span>
+          </div>
+
+          <!-- Autoplay blocked overlay -->
+          <div id="autoplay-overlay" class="stage-overlay" role="dialog" aria-modal="false" aria-labelledby="autoplay-title" hidden>
+            <div class="overlay-card">
+              <div class="overlay-icon" aria-hidden="true">▶</div>
+              <h2 id="autoplay-title" class="overlay-title">Ready to Continue</h2>
+              <p id="autoplay-message" class="overlay-message">
+                Your browser paused automatic playback. Press below to continue watching this wish.
+              </p>
+              <div class="overlay-actions">
+                <button id="btn-continue" class="btn-primary" type="button">
+                  Continue Watching
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Error / Missing / Unsupported / Slow loading overlay -->
+          <div id="error-overlay" class="stage-overlay" role="alertdialog" aria-modal="false" aria-labelledby="error-title" hidden>
+            <div class="overlay-card overlay-card-error">
+              <div class="overlay-icon overlay-icon-warn" aria-hidden="true">!</div>
+              <h2 id="error-title" class="overlay-title">Unable to Play This Wish</h2>
+              <p id="error-sender" class="overlay-sender"></p>
+              <p id="error-message" class="overlay-message"></p>
+              <p id="error-detail" class="overlay-detail"></p>
+              <div class="overlay-actions">
+                <button id="btn-retry" class="btn-primary" type="button">
+                  Try again
+                </button>
+                <button id="btn-skip" class="btn-secondary" type="button">
+                  Skip for now
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Sender caption sits cleanly below the video so faces are never covered -->
+      <div class="sender-bar" aria-live="polite">
+        <div id="sender-caption" class="sender-caption">
+          <span class="sender-eyebrow">A wish from</span>
+          <span id="sender-name" class="sender-name">—</span>
+        </div>
+      </div>
+
+      <!-- Movie progress bar + controls -->
+      <footer class="player-footer">
+        <div class="progress-section">
+          <div class="progress-meta">
+            <span id="playback-status" class="playback-status">Ready</span>
+            <span id="time-display" class="time-display">0:00 / 0:00</span>
+          </div>
+          <div
+            id="progress-track"
+            class="progress-track"
+            role="progressbar"
+            aria-label="Birthday movie progress"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <div id="progress-fill" class="progress-fill"></div>
+            <div id="progress-markers" class="progress-markers" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <nav class="controls-bar" aria-label="Video playback controls">
+          <button id="btn-prev" class="btn-control" type="button" aria-label="Previous video">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M6 6h2v12H6zm3.5 6 8.5 6V6l-8.5 6z" />
+            </svg>
+            <span>Previous</span>
+          </button>
+
+          <button id="btn-toggle" class="btn-control btn-control-primary" type="button" aria-label="Pause video">
+            <svg id="icon-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+            </svg>
+            <svg id="icon-resume" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" hidden>
+              <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.02-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" />
+            </svg>
+            <span id="toggle-label">Pause</span>
+          </button>
+
+          <button id="btn-next" class="btn-control" type="button" aria-label="Next video">
+            <span>Next</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M16 6h2v12h-2zm-1.5 6L6 6v12l8.5-6z" />
+            </svg>
+          </button>
+        </nav>
+      </footer>
+    </section>
+
+    <!-- SCREEN 3: EMOTIONAL BIRTHDAY FINALE -->
+    <section id="screen-finale" class="screen screen-finale" aria-label="Birthday closing message" hidden>
+      <div class="finale-content">
+        <div class="candle-stage" aria-hidden="true">
+          <div class="candle-halo"></div>
+          <svg class="candle-svg" viewBox="0 0 120 120" width="96" height="96" fill="none">
+            <!-- Flame glow -->
+            <circle class="flame-glow" cx="60" cy="36" r="18" fill="url(#flameGlow)" />
+            <!-- Flame -->
+            <path
+              class="flame-outer"
+              d="M60 16C66 26 70 33 70 39C70 45.2 65.5 50 60 50C54.5 50 50 45.2 50 39C50 33 54 26 60 16Z"
+              fill="url(#flameOuter)"
+            />
+            <path
+              class="flame-inner"
+              d="M60 26C63.5 31.8 65.5 35.8 65.5 39.2C65.5 42.6 63 45.2 60 45.2C57 45.2 54.5 42.6 54.5 39.2C54.5 35.8 56.5 31.8 60 26Z"
+              fill="#fff8df"
+            />
+            <!-- Wick -->
+            <rect x="59" y="48" width="2" height="7" rx="1" fill="#3a2a20" />
+            <!-- Candle body -->
+            <rect x="46" y="54" width="28" height="44" rx="5" fill="url(#candleBody)" />
+            <path d="M46 62C50 66 54 62 58 64C62 66 66 60 74 63V59C74 56.2 71.8 54 69 54H51C48.2 54 46 56.2 46 59V62Z" fill="#fff6e7" opacity="0.9" />
+            <!-- Holder plate -->
+            <ellipse cx="60" cy="99" rx="34" ry="6" fill="url(#goldPlate)" />
+            <defs>
+              <radialGradient id="flameGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(60 36) rotate(90) scale(18)">
+                <stop stop-color="#ffd98a" stop-opacity="0.7" />
+                <stop offset="1" stop-color="#ffd98a" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="flameOuter" x1="60" y1="16" x2="60" y2="50" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fff4c4" />
+                <stop offset="0.55" stop-color="#f6b352" />
+                <stop offset="1" stop-color="#d96b59" />
+              </linearGradient>
+              <linearGradient id="candleBody" x1="46" y1="54" x2="74" y2="98" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f8ebd5" />
+                <stop offset="1" stop-color="#dcbe98" />
+              </linearGradient>
+              <linearGradient id="goldPlate" x1="26" y1="99" x2="94" y2="99" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#b8894c" />
+                <stop offset="0.5" stop-color="#f0d394" />
+                <stop offset="1" stop-color="#b8894c" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <p class="eyebrow finale-stagger" style="--delay: 0.15s">With All Our Love</p>
+        <h1 id="finale-title" class="display-title finale-title finale-stagger" style="--delay: 0.3s">
+          Happy Birthday!
+        </h1>
+
+        <div class="message-card finale-stagger" style="--delay: 0.5s">
+          <p id="finale-message" class="finale-message"></p>
+          <p id="finale-credits" class="finale-credits" hidden></p>
+        </div>
+
+        <!-- Only shown if one or more wishes did not play -->
+        <aside id="missed-card" class="missed-card finale-stagger" style="--delay: 0.65s" aria-labelledby="missed-title" hidden>
+          <h2 id="missed-title" class="missed-title">Wishes That Couldn't Play</h2>
+          <p class="missed-subtitle">
+            We kept a list of the wishes that were skipped so none are forgotten.
+          </p>
+          <ul id="missed-list" class="missed-list"></ul>
+        </aside>
+
+        <div class="finale-actions finale-stagger" style="--delay: 0.8s">
+          <button id="btn-replay" class="btn-primary" type="button">
+            Watch Again
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,194 @@
+{
+  "birthdayName": "Kanimozhi",
+  "birthdayPhoto": "assets/kanimozhi.jpg",
+  "backgroundMusic": "assets/bg-music.mp3",
+  "backgroundMusicVolume": 0.06,
+  "homeMessage": "Today is all about celebrating your smile, your warmth, and every little moment you make brighter. Before your friends' wishes begin, we made three tiny surprises just for you.",
+  "subtitle": "A birthday film made with love for you.",
+  "closingMessage": "[MESSAGE]",
+  "compliments": [
+    "Your smile lights up every single room you walk into.",
+    "Your kindness makes everyone around you feel truly seen.",
+    "You bring warmth, calm, and genuine laughter wherever you go.",
+    "Being your friend feels like sunshine on a quiet morning.",
+    "The world is unmistakably brighter because you are in it."
+  ],
+  "wishes": [
+    {
+      "order": 1,
+      "name": "Dhanuja Sri",
+      "file": "videos/Dhanuja sri.mp4"
+    },
+    {
+      "order": 2,
+      "name": "Harshana",
+      "file": "videos/Harshana.mp4"
+    },
+    {
+      "order": 3,
+      "name": "Kaviyaa sri",
+      "file": "videos/kaviya_It.mp4"
+    },
+    {
+      "order": 4,
+      "name": "Yoganithi",
+      "file": "videos/yoganithi.mp4"
+    },
+    {
+      "order": 5,
+      "name": "Hariniii",
+      "file": "videos/harini.mp4"
+    },
+    {
+      "order": 6,
+      "name": "Nitharshana",
+      "file": "videos/Nitharshana.mp4"
+    },
+    {
+      "order": 7,
+      "name": "Sridevi",
+      "file": "videos/Sridevi.mp4"
+    },
+    {
+      "order": 8,
+      "name": "Sowmiya ji",
+      "file": "videos/Sowmiya_IT.mp4"
+    },
+    {
+      "order": 9,
+      "name": "Rithani",
+      "file": "videos/Rithani.mp4"
+    },
+    {
+      "order": 10,
+      "name": "Guru",
+      "file": "videos/Guru.mp4"
+    },
+    {
+      "order": 11,
+      "name": "Shreenitheeswaran",
+      "file": "videos/Shreenitheeswaran.mp4"
+    },
+    {
+      "order": 12,
+      "name": "Team Arunesh",
+      "file": "videos/Team arunesh.mp4"
+    },
+    {
+      "order": 13,
+      "name": "Shreya",
+      "file": "videos/Shreya.mp4"
+    },
+    {
+      "order": 14,
+      "name": "Sowmiya",
+      "file": "videos/Sowmiya.mp4"
+    },
+    {
+      "order": 15,
+      "name": "Nallu",
+      "file": "videos/Nallu.mp4"
+    },
+    {
+      "order": 16,
+      "name": "Gobika",
+      "file": "videos/Gobika.mp4"
+    },
+    {
+      "order": 17,
+      "name": "Tarunika",
+      "file": "videos/Tarunika.mp4"
+    },
+    {
+      "order": 18,
+      "name": "Dharshiniiii",
+      "file": "videos/Dharshini(clg).mp4"
+    },
+    {
+      "order": 19,
+      "name": "Praveena",
+      "file": "videos/Praveena.mp4"
+    },
+    {
+      "order": 20,
+      "name": "Sahana",
+      "file": "videos/Sahana.mp4"
+    },
+    {
+      "order": 21,
+      "name": "Kaviya",
+      "file": "videos/Kaviya(jnr).mp4"
+    },
+    {
+      "order": 22,
+      "name": "Junior",
+      "file": "videos/junior.mp4"
+    },
+    {
+      "order": 23,
+      "name": "Priya",
+      "file": "videos/priya.mp4"
+    },
+    {
+      "order": 24,
+      "name": "Thirisha",
+      "file": "videos/Dharshini (jnr).mp4"
+    },
+    {
+      "order": 25,
+      "name": "Dharshini",
+      "file": "videos/Dharshini.mp4"
+    },
+    {
+      "order": 26,
+      "name": "Geetha",
+      "file": "videos/Geetha.mp4"
+    },
+    {
+      "order": 27,
+      "name": "Harini",
+      "file": "videos/Harini(Sch).mp4"
+    },
+    {
+      "order": 28,
+      "name": "Hemavarshini",
+      "file": "videos/Hemavarshini.mp4"
+    },
+    {
+      "order": 29,
+      "name": "Ishwarya",
+      "file": "videos/Ishwarya.mp4"
+    },
+    {
+      "order": 30,
+      "name": "Nanthitha",
+      "file": "videos/Nanthitha.mp4"
+    },
+    {
+      "order": 31,
+      "name": "Pooja",
+      "file": "videos/Pooja.mp4"
+    },
+    {
+      "order": 32,
+      "name": "Parents",
+      "file": "videos/Parents.mp4"
+    },
+    {
+      "order": 33,
+      "name": "Dhanu",
+      "file": "videos/Dhanu.mp4"
+    },
+    {
+      "order": 34,
+      "name": "Deepsi",
+      "file": "videos/Deepsi.mp4"
+    },
+    {
+      "order": 35,
+      "name": "Shamir",
+      "file": "videos-web/Shamir.mp4",
+      "originalFile": "videos/Shamir.MP4"
+    }
+  ]
+}
